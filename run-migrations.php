@@ -4,7 +4,8 @@
  * Aceasta creează toate tabelele necesare pentru blog și categorii
  */
 
-require_once 'config/database.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/paths.php';
 
 echo "<h2>Rulare Migrații Bază de Date - Petru Renov</h2>";
 echo "<p>Se creează tabelele pentru blog, categorii, tags și media...</p><br>";
@@ -107,8 +108,8 @@ try {
     echo "<li>✓ 7 taguri exemple (DIY, Sfaturi, etc.)</li>";
     echo "</ul>";
     
-    echo "<br><p>🔗 <a href='/admin/login.php' style='color: #007bff; font-weight: bold; font-size: 18px;'>Mergi la Panoul Admin →</a></p>";
-    echo "<p>🔗 <a href='/admin/blog/categorii.php' style='color: #007bff; font-weight: bold;'>Vezi Categoriile →</a></p>";
+    echo "<br><p>🔗 <a href='" . htmlspecialchars(base_url('admin/login.php')) . "' style='color: #007bff; font-weight: bold; font-size: 18px;'>Mergi la Panoul Admin →</a></p>";
+    echo "<p>🔗 <a href='" . htmlspecialchars(base_url('admin/blog/categorii.php')) . "' style='color: #007bff; font-weight: bold;'>Vezi Categoriile →</a></p>";
     
 } catch (Exception $e) {
     die("❌ Eroare: " . $e->getMessage());

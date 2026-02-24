@@ -4,7 +4,10 @@
  * Displays 3 most recent blog posts on homepage
  */
 
-// Include database functions if not already included
+// Include path and database functions if not already included
+if (!function_exists('base_url')) {
+    require_once __DIR__ . '/../config/paths.php';
+}
 if (!function_exists('getRecentBlogPosts')) {
     require_once __DIR__ . '/../db-functions.php';
 }
@@ -87,7 +90,7 @@ $recentPosts = getRecentBlogPosts($lang, 3);
                 ?>
                 <article class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-xl transition-all duration-300 group">
                     <!-- Featured Image -->
-                    <a href="/post.php?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
+                    <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
                        class="block relative overflow-hidden h-56">
                         <?php if ($post['featured_image']): ?>
                             <img src="<?php echo htmlspecialchars($post['featured_image']); ?>" 
@@ -123,7 +126,7 @@ $recentPosts = getRecentBlogPosts($lang, 3);
                         </div>
                         
                         <h3 class="text-xl font-bold font-serif mb-3 line-clamp-2">
-                            <a href="/post.php?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
+                            <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
                                class="text-[#111111] hover:text-[#8B6A45] transition-colors">
                                 <?php echo htmlspecialchars($post['title']); ?>
                             </a>
@@ -135,7 +138,7 @@ $recentPosts = getRecentBlogPosts($lang, 3);
                         </p>
                         <?php endif; ?>
                         
-                        <a href="/post.php?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
+                        <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
                            class="inline-flex items-center text-[#8B6A45] hover:text-[#111111] font-semibold transition-colors text-sm">
                             <?php echo $t['read_more']; ?>
                             <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -149,7 +152,7 @@ $recentPosts = getRecentBlogPosts($lang, 3);
             
             <!-- View All Button -->
             <div class="text-center mt-12">
-                <a href="/blog.php?lang=<?php echo $lang; ?>" 
+                <a href="<?php echo base_url('blog.php'); ?>?lang=<?php echo $lang; ?>" 
                    class="inline-block bg-[#8B6A45] text-white px-8 py-3 hover:bg-[#111111] transition-colors font-semibold">
                     <?php echo $t['view_all']; ?>
                 </a>

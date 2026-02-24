@@ -66,12 +66,12 @@ include __DIR__ . '/../includes/header.php';
 <!-- Services List -->
 <div class="space-y-6">
     <!-- Page Header -->
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h2 class="text-2xl font-bold text-gray-800">Administrare Servicii</h2>
             <p class="text-gray-600 mt-1">Gestionează serviciile afișate pe site</p>
         </div>
-        <a href="adauga.php" class="bg-accent text-white px-6 py-2 rounded-lg hover:bg-opacity-90 transition-colors inline-flex items-center">
+        <a href="adauga.php" class="bg-accent text-white px-6 py-2 rounded-lg hover:bg-opacity-90 transition-colors inline-flex items-center min-h-[44px] touch-manipulation self-start sm:self-auto">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
             </svg>
@@ -106,21 +106,22 @@ include __DIR__ . '/../includes/header.php';
             </a>
         </div>
         <?php else: ?>
-        <table class="min-w-full divide-y divide-gray-200">
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+        <table class="min-w-full divide-y divide-gray-200" style="min-width: 640px;">
             <thead class="bg-gray-50">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titlu</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Slug</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Principal</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Orden</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acțiuni</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titlu</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Slug</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Principal</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Orden</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acțiuni</th>
                 </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200">
                 <?php foreach ($servicii as $serviciu): ?>
                 <tr class="hover:bg-gray-50">
-                    <td class="px-6 py-4 whitespace-nowrap">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                         <div class="flex items-center">
                             <?php if ($serviciu['imagine']): ?>
                             <div class="flex-shrink-0 h-10 w-10">
@@ -134,24 +135,24 @@ include __DIR__ . '/../includes/header.php';
                             </div>
                         </div>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <?php echo htmlspecialchars($serviciu['slug']); ?>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                         <?php if ($serviciu['is_principal']): ?>
                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
-                                Sí
+                                Da
                             </span>
                         <?php else: ?>
                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
-                                No
+                                Nu
                             </span>
                         <?php endif; ?>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <?php echo $serviciu['ordine']; ?>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                         <?php if ($serviciu['activ']): ?>
                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
                                 Activ
@@ -162,34 +163,37 @@ include __DIR__ . '/../includes/header.php';
                             </span>
                         <?php endif; ?>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <div class="flex items-center gap-1">
                         <a href="editeaza.php?id=<?php echo $serviciu['id']; ?>" 
-                           class="text-blue-600 hover:text-blue-900" 
+                           class="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-blue-600 hover:text-blue-900 rounded touch-manipulation" 
                            title="Editează">
-                            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                             </svg>
                         </a>
                         <a href="?toggle=<?php echo $serviciu['id']; ?>" 
-                           class="text-yellow-600 hover:text-yellow-900" 
-                           title="<?php echo $serviciu['activ'] ? 'Desactivar' : 'Activar'; ?>">
-                            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           class="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-yellow-600 hover:text-yellow-900 rounded touch-manipulation" 
+                           title="<?php echo $serviciu['activ'] ? 'Dezactivează' : 'Activează'; ?>">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
                             </svg>
                         </a>
                         <a href="?delete=<?php echo $serviciu['id']; ?>" 
-                           class="text-red-600 hover:text-red-900" 
+                           class="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-red-600 hover:text-red-900 rounded touch-manipulation" 
                            title="Șterge"
-                           onclick="return confirmDelete('¿Estás seguro de eliminar este serviciu?');">
-                            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           onclick="return confirmDelete('Sigur ștergi acest serviciu?');">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                             </svg>
                         </a>
+                        </div>
                     </td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
         <?php endif; ?>
     </div>
     

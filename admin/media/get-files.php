@@ -119,8 +119,8 @@ try {
     $stmt->execute($params);
     $files = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-    // Process files - add full URL and format data
-    $base_url = '/';
+    // Process files - add full URL and format data (respect subdirectory e.g. /petru_renov)
+    $base_url = defined('BASE_PATH') ? rtrim(BASE_PATH, '/') . '/' : '/';
     foreach ($files as &$file) {
         $file['url'] = $base_url . $file['file_path'];
         $file['file_size_formatted'] = formatFileSize($file['file_size']);

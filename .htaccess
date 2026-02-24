@@ -3,10 +3,16 @@
 # Apache Configuration for Security & Performance
 # ============================================
 
+# Ensure directory index is used (avoids Forbidden when accessing /petru_renov/)
+DirectoryIndex index.php index.html
+
 # Enable Rewrite Engine
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /
+    RewriteBase /petru_renov/
+    
+    # /services/ and /services -> main services listing (services.php at root)
+    RewriteRule ^services/?$ services.php [L]
     
     # Force HTTPS (Uncomment for production with SSL)
     # RewriteCond %{HTTPS} off
@@ -15,6 +21,33 @@
     # Force WWW (Uncomment if needed)
     # RewriteCond %{HTTP_HOST} !^www\.
     # RewriteRule ^(.*)$ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # ============================================
+    # Remove .php Extension from URLs
+    # ============================================
+    
+    # Redirect URLs with .php extension to URLs without it
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{THE_REQUEST} ^GET\ /petru_renov/(.+)\.php [NC]
+    RewriteRule ^(.+)\.php$ $1 [R=301,L,NE]
+    
+    # Internally rewrite URLs without .php to .php files
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([^/]+)/?$ $1.php [L]
+    
+    # Handle 3 segments (e.g., admin/services/lista, admin/setari/general)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([^/]+)/([^/]+)/([^/]+)/?$ $1/$2/$3.php [L]
+
+    # Handle subdirectories (e.g., services/kitchen-renovation)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([^/]+)/([^/]+)/?$ $1/$2.php [L]
 </IfModule>
 
 # ============================================
@@ -51,26 +84,46 @@
 
 # Protect configuration files
 <FilesMatch "^(\.env|\.htaccess|\.htpasswd|\.git|config\.php|database\.php|env\.php)">
-    Order allow,deny
-    Deny from all
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
 # Protect database files
 <FilesMatch "\.(sql|db|sqlite)$">
-    Order allow,deny
-    Deny from all
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
 # Protect backup files
 <FilesMatch "\.(bak|backup|old|orig|save|swp|tmp)$">
-    Order allow,deny
-    Deny from all
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
 # Protect log files
 <FilesMatch "\.(log)$">
-    Order allow,deny
-    Deny from all
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
 # ============================================
@@ -105,8 +158,13 @@ Options -Indexes
 # ============================================
 
 <FilesMatch "^(test-|debug-|create-admin-user\.php|info\.php)">
-    Order allow,deny
-    Deny from all
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
 </FilesMatch>
 
 # ============================================
@@ -287,11 +345,14 @@ AddDefaultCharset UTF-8
 # ErrorDocument 500 /errors/500.php
 
 # ============================================
-# Prevent SQL Injection
+# Prevent SQL Injection (skip on localhost to avoid blocking dev)
 # ============================================
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Do not apply SQL injection block when developing on localhost
+    RewriteCond %{HTTP_HOST} ^localhost$ [NC]
+    RewriteRule ^ - [L]
     
     # Block SQL injection attempts
     RewriteCond %{QUERY_STRING} [a-zA-Z0-9_]=http:// [OR]

@@ -6,10 +6,11 @@
 
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/paths.php';
 
 // Redirect if already logged in
 if (isLoggedIn()) {
-    header('Location: /admin/index.php');
+    header('Location: ' . base_url('admin/index.php'));
     exit;
 }
 
@@ -45,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $updateStmt = $conn->prepare("UPDATE users SET last_login = NOW() WHERE id = ?");
                     $updateStmt->execute([$user['id']]);
                     
-                    header('Location: /admin/index.php');
+                    header('Location: ' . base_url('admin/index.php'));
                     exit;
                 } else {
                     $error = 'Utilizator sau parolă incorectă.';
@@ -166,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         <!-- Back to site -->
         <div class="text-center mt-6">
-            <a href="/" class="text-gray-300 hover:text-white transition-colors text-sm inline-flex items-center">
+            <a href="<?php echo base_url(); ?>" class="text-gray-300 hover:text-white transition-colors text-sm inline-flex items-center">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>

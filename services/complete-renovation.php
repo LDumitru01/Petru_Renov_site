@@ -29,24 +29,27 @@ include '../includes/header.php';
             <div class="grid lg:grid-cols-2 gap-20 items-center mb-24">
 
 
-                <!-- IMAGE -->
+                <!-- Before / After images -->
                 <div class="relative group">
 
-                    <!-- decorative background -->
                     <div class="absolute -bottom-6 -right-6 w-full h-full bg-[#8B6A45]/5"></div>
-
-                    <!-- decorative border -->
                     <div class="absolute -top-6 -left-6 w-full h-full border border-[#8B6A45]"></div>
 
-                    <!-- main image -->
-                    <div class="relative overflow-hidden shadow-xl">
-
-                        <img src="<?php echo asset_url('images/full-renovation.jpg'); ?>"
-                             class="w-full h-[400px] md:h-[500px] object-cover
-                                    transition duration-700 group-hover:scale-105">
-
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/50 to-transparent"></div>
-
+                    <div class="relative grid grid-cols-2 gap-0 overflow-hidden shadow-xl">
+                        <div class="relative overflow-hidden">
+                            <span class="absolute top-4 left-4 z-10 uppercase tracking-[0.2em] text-xs font-semibold text-white bg-[#1F1F1F]/80 backdrop-blur-sm px-3 py-1.5 border border-[#8B6A45]">Avant</span>
+                            <img src="<?php echo asset_url('images/Renovation_complete.JPG'); ?>"
+                                 alt="Rénovation complète avant"
+                                 class="w-full h-[320px] md:h-[400px] object-cover transition duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/50 to-transparent"></div>
+                        </div>
+                        <div class="relative overflow-hidden">
+                            <span class="absolute top-4 left-4 z-10 uppercase tracking-[0.2em] text-xs font-semibold text-white bg-[#1F1F1F]/80 backdrop-blur-sm px-3 py-1.5 border border-[#8B6A45]">Après</span>
+                            <img src="<?php echo asset_url('images/full-renovation.jpg'); ?>"
+                                 alt="Rénovation complète après"
+                                 class="w-full h-[320px] md:h-[400px] object-cover transition duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/50 to-transparent"></div>
+                        </div>
                     </div>
 
                 </div>

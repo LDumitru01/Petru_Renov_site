@@ -7,17 +7,17 @@
 $translations = [
     // Common words
     'Inicio' => 'Accueil',
-    'Servicios' => 'Services',
+    'services' => 'Services',
     'Sobre Nosotros' => 'À Propos de Nous',
     'contact' => 'Contact',
     'Blog' => 'Blog',
     
     // Services
-    'Nuestros Servicios' => 'Nos Services',
+    'Nuestros services' => 'Nos Services',
     'Renovación Completa' => 'Rénovation Complète',
     'Baños y Cocinas' => 'Salles de Bain et Cuisines',
     'Pintura Profesional' => 'Peinture Professionnelle',
-    'Servicios Adicionales' => 'Services Supplémentaires',
+    'services Adicionales' => 'Services Supplémentaires',
     'Ventanas y Puertas' => 'Fenêtres et Portes',
     'Electricidad' => 'Électricité',
     'Fontanería' => 'Plomberie',
@@ -71,7 +71,7 @@ $translations = [
     
     // Admin modules
     'Testimoniales' => 'Témoignages',
-    'Mensajes' => 'Messages',
+    'messages' => 'Messages',
     'Media' => 'Médias',
     'Configuración' => 'Configuration',
     'Setari' => 'Paramètres',

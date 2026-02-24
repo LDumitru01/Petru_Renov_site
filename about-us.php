@@ -49,7 +49,7 @@ include 'includes/header.php';
         <div class="grid md:grid-cols-2 gap-16 items-center">
 
             <div>
-                <img src="<?php echo asset_url('images/about-company.png'); ?>"
+                <img src="<?php echo asset_url('images/despreNoi.JPG'); ?>"
                      class="w-full h-[500px] object-cover"
                      alt="Petru Renov équipe">
             </div>

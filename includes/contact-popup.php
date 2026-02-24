@@ -193,7 +193,7 @@ document.getElementById('popupContactForm').addEventListener('submit', function(
     const formData = new FormData(this);
     
     // Send to server
-    fetch('/contact-handler.php', {
+    fetch((window.BASE_PATH || '') + '/contact-handler.php', {
         method: 'POST',
         body: formData
     })

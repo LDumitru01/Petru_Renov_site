@@ -3,7 +3,8 @@
  * Script pentru resetarea parolei utilizatorului admin
  */
 
-require_once 'config/database.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/paths.php';
 
 echo "<h2>Resetare Parolă Admin - Petru Renov</h2>";
 
@@ -40,7 +41,7 @@ try {
         echo "<p style='margin: 5px 0;'><strong>Noua Parolă:</strong> admin123</p>";
         echo "</div>";
         
-        echo "<p>🔗 <a href='/admin/login.php' style='color: #007bff; font-weight: bold;'>Mergi la Login →</a></p>";
+        echo "<p>🔗 <a href='" . htmlspecialchars(base_url('admin/login.php')) . "' style='color: #007bff; font-weight: bold;'>Mergi la Login →</a></p>";
     }
     
 } catch (Exception $e) {

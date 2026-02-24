@@ -1,5 +1,11 @@
 </main>
 
+<?php
+// Load site settings
+require_once __DIR__ . '/db-functions.php';
+$setari = get_setari_site();
+?>
+
 <footer class="bg-[#1F1F1F] text-white mt-16">
     <div class="container mx-auto px-4 py-12">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -44,7 +50,12 @@
                                 d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
                             </path>
                         </svg>
-                        <a href="tel:+32123456789" class="hover:text-[#8B6A45] transition-colors">+32 123 456 789</a>
+                        <?php
+                        $telefon = get_setare('telefon', '+32 123 456 789');
+                        $telefon_clean = preg_replace('/[^0-9+]/', '', $telefon);
+                        ?>
+                        <a href="tel:<?php echo htmlspecialchars($telefon_clean); ?>"
+                           class="hover:text-[#8B6A45] transition-colors"><?php echo htmlspecialchars($telefon); ?></a>
                     </li>
                     <li class="flex items-start">
                         <svg class="w-5 h-5 mr-2 text-[#8B6A45] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor"
@@ -53,8 +64,9 @@
                                 d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
                             </path>
                         </svg>
-                        <a href="mailto:info@petrurenov.be"
-                            class="hover:text-[#8B6A45] transition-colors">info@petrurenov.be</a>
+                        <?php $email = get_setare('email', 'info@petrurenov.be'); ?>
+                        <a href="mailto:<?php echo htmlspecialchars($email); ?>"
+                            class="hover:text-[#8B6A45] transition-colors"><?php echo htmlspecialchars($email); ?></a>
                     </li>
                 </ul>
             </div>
@@ -62,15 +74,28 @@
             <div>
                 <h4 class="text-lg font-semibold mb-4">Horaires</h4>
                 <div class="text-[#CFCFCF] space-y-1">
-                    <p>Lundi - Vendredi: 8:00 - 18:00</p>
-                    <p>Samedi: 9:00 - 14:00</p>
-                    <p>Dimanche: Fermé</p>
+                    <p>Lundi - Vendredi: <?php echo htmlspecialchars(get_setare('program_luni_vineri', '8:00 - 18:00')); ?></p>
+                    <p>Samedi: <?php echo htmlspecialchars(get_setare('program_sambata', '9:00 - 14:00')); ?></p>
+                    <p>Dimanche: <?php echo htmlspecialchars(get_setare('program_duminica', 'Fermé')); ?></p>
                 </div>
             </div>
         </div>
 
-        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-[#CFCFCF]">
-            <p class="mb-2">&copy; <?php echo date('Y'); ?> Petru Renov. Tous droits réservés.</p>
+        <div class="border-t border-gray-700 mt-8 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-[#CFCFCF] space-y-4 md:space-y-0">
+                <p>&copy; <?php echo date('Y'); ?> Petru Renov. Tous droits réservés.</p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="<?php echo base_url('privacy-policy.php'); ?>"
+                       class="hover:text-[#8B6A45] transition-colors">
+                        Politique de Confidentialité
+                    </a>
+                    <span class="text-gray-600">|</span>
+                    <a href="<?php echo base_url('terms-conditions.php'); ?>"
+                       class="hover:text-[#8B6A45] transition-colors">
+                        Termes et Conditions
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </footer>

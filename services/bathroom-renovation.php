@@ -24,22 +24,26 @@ include '../includes/header.php';
         <div class="grid lg:grid-cols-2 gap-16 items-center">
 
 
-            <!-- IMAGE -->
+            <!-- Before / After images -->
             <div class="relative">
 
-                <!-- decorative border -->
                 <div class="absolute -top-6 -left-6 w-full h-full border border-[#8B6A45]"></div>
 
-
-                <!-- main image -->
-                <div class="relative overflow-hidden shadow-xl">
-
-                    <img src="<?php echo asset_url('images/salle-de-bain-1.jpg'); ?>"
-                        class="w-full h-[350px] md:h-[450px] object-cover">
-
-                    <!-- gradient overlay -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/60 to-transparent"></div>
-
+                <div class="relative grid grid-cols-2 gap-0 overflow-hidden shadow-xl">
+                    <div class="relative overflow-hidden">
+                        <span class="absolute top-4 left-4 z-10 uppercase tracking-[0.2em] text-xs font-semibold text-white bg-[#1F1F1F]/80 backdrop-blur-sm px-3 py-1.5 border border-[#8B6A45]">Avant</span>
+                        <img src="<?php echo asset_url('images/salle-de-bain-before.JPG'); ?>"
+                             alt="Salle de bain avant rénovation"
+                             class="w-full h-[280px] md:h-[380px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/50 to-transparent"></div>
+                    </div>
+                    <div class="relative overflow-hidden">
+                        <span class="absolute top-4 left-4 z-10 uppercase tracking-[0.2em] text-xs font-semibold text-white bg-[#1F1F1F]/80 backdrop-blur-sm px-3 py-1.5 border border-[#8B6A45]">Après</span>
+                        <img src="<?php echo asset_url('images/salle-de-bain-after.JPG'); ?>"
+                             alt="Salle de bain après rénovation"
+                             class="w-full h-[280px] md:h-[380px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/50 to-transparent"></div>
+                    </div>
                 </div>
 
             </div>

@@ -8,10 +8,10 @@ Manual completo en Franceza para el uso del panel de administración de Petru Re
 
 1. [Inicio de Sesión](#-inicio-de-sesión)
 2. [Panel de Control](#-panel-de-control)
-3. [Gestión de Servicios](#-gestión-de-servicios)
+3. [Gestión de services](#-gestión-de-services)
 4. [Gestión de Blog](#-gestión-de-blog)
 5. [Gestión de Testimoniales](#-gestión-de-testimoniales)
-6. [Gestión de Mensajes](#-gestión-de-mensajes)
+6. [Gestión de messages](#-gestión-de-messages)
 7. [Biblioteca Multimedia](#-biblioteca-multimedia)
 8. [Configuración General](#-configuración-general)
 9. [Mejores Prácticas](#-mejores-prácticas)
@@ -68,9 +68,9 @@ El Dashboard es la primera pantalla que ves después de iniciar sesión.
 
 El panel muestra información en tiempo real:
 
-- **Total de Servicios:** Número de servicios publicados
+- **Total de services:** Número de services publicados
 - **Total de Posts:** Número de publicaciones de blog
-- **Total de Mensajes:** Mensajes de contact recibidos
+- **Total de messages:** messages de contact recibidos
 - **Total de Testimoniales:** Testimonios de clientes
 
 ### Posts Recientes
@@ -82,9 +82,9 @@ Muestra las 5 publicaciones más recientes con:
 - Fecha de creación
 - Acciones rápidas (editar/eliminar)
 
-### Mensajes Recientes
+### messages Recientes
 
-Lista los últimos mensajes de contact:
+Lista los últimos messages de contact:
 - Nombre del remitente
 - Email
 - Estado (no leído/leído)
@@ -96,19 +96,19 @@ Lista los últimos mensajes de contact:
 Botones de acceso directo:
 - ➕ Nuevo Post
 - ➕ Nuevo Servicio
-- 📧 Ver Mensajes
+- 📧 Ver messages
 - 🖼️ Biblioteca Multimedia
 
 ---
 
-## 🔧 Gestión de Servicios
+## 🔧 Gestión de services
 
-Los servicios son las diferentes ofertas de renovación que ofrece tu empresa.
+Los services son las diferentes ofertas de renovación que ofrece tu empresa.
 
-### Ver Lista de Servicios
+### Ver Lista de services
 
-1. Ve a: **Servicios → Lista de Servicios**
-2. Verás una tabla con todos los servicios existentes
+1. Ve a: **services → Lista de services**
+2. Verás una tabla con todos los services existentes
 3. Puedes ver: Título, Estado, Orden y Acciones
 
 ### Crear un Nuevo Servicio
@@ -143,19 +143,19 @@ Los servicios son las diferentes ofertas de renovación que ofrece tu empresa.
 - **Estado:** 
   - ✅ Activo: El servicio se muestra en el sitio web
   - ❌ Inactivo: El servicio está oculto
-- **Orden de Visualización:** Número para ordenar servicios (menor = primero)
+- **Orden de Visualización:** Número para ordenar services (menor = primero)
 
 3. Haz clic en **"Guardar Servicio"**
 
 ### Editar un Servicio
 
-1. En la lista de servicios, haz clic en el icono **✏️ Editar**
+1. En la lista de services, haz clic en el icono **✏️ Editar**
 2. Modifica los campos necesarios
 3. Haz clic en **"Actualizar Servicio"**
 
 ### Eliminar un Servicio
 
-1. En la lista de servicios, haz clic en el icono **🗑️ Eliminar**
+1. En la lista de services, haz clic en el icono **🗑️ Eliminar**
 2. Confirma la eliminación
 3. El servicio se eliminará permanentemente
 
@@ -356,14 +356,14 @@ Los testimoniales muestran las opiniones de clientes satisfechos.
 
 ---
 
-## 📧 Gestión de Mensajes
+## 📧 Gestión de messages
 
-Los mensajes provienen del formulario de contact del sitio web.
+Los messages provienen del formulario de contact del sitio web.
 
-### Ver Mensajes
+### Ver messages
 
-1. Ve a: **Mensajes → Lista de Mensajes**
-2. Verás todos los mensajes recibidos
+1. Ve a: **messages → Lista de messages**
+2. Verás todos los messages recibidos
 
 ### Indicadores de Estado
 
@@ -401,7 +401,7 @@ Si necesitas revisar un mensaje más tarde:
 1. Haz clic en **🗑️ Eliminar**
 2. Confirma la eliminación
 
-⚠️ **RECOMENDACIÓN:** No elimines mensajes importantes. Guarda respuestas a clientes.
+⚠️ **RECOMENDACIÓN:** No elimines messages importantes. Guarda respuestas a clientes.
 
 ---
 
@@ -423,7 +423,7 @@ La biblioteca multimedia gestiona todas las imágenes y archivos del sitio.
 3. Selecciona el archivo de tu computadora
 4. Selecciona la carpeta de destino:
    - **blog:** Imágenes para posts de blog
-   - **services:** Imágenes de servicios
+   - **services:** Imágenes de services
    - **gallery:** Galería de proyectos
    - **members:** Fotos del equipo
    - **news:** Imágenes de noticias
@@ -565,7 +565,7 @@ Configuración general del sitio web (varía según implementación):
    - Revisa en "Vista Previa" antes de publicar
    - Publica regularmente (al menos 1-2 posts por mes)
 
-### Para Servicios
+### Para services
 
 1. **Descripciones Claras**
    - Explica qué incluye el servicio
@@ -666,7 +666,7 @@ Verifica que:
 2. Copia el código de inserción (embed code)
 3. En el editor del post, pega el código HTML
 
-### ¿Puedo cambiar el orden de los servicios?
+### ¿Puedo cambiar el orden de los services?
 
 Sí, usa el campo "Orden de Visualización". Números menores aparecen primero.
 

@@ -8,17 +8,17 @@ Când încercați să adăugați un serviciu nou, apare o eroare generică care 
 
 ### 1. Îmbunătățirea Mesajelor de Eroare
 
-**Fișier: `admin/servicios/adauga.php`**
+**Fișier: `admin/services/adauga.php`**
 - ✅ Modificat mesajul de eroare pentru a afișa detalii despre problema exactă
 - ✅ Eroarea PDO acum se afișează utilizatorului pentru debugging mai ușor
 
-**Fișier: `admin/servicios/editeaza.php`**
+**Fișier: `admin/services/editeaza.php`**
 - ✅ Modificat mesajul de eroare similar pentru editare
 - ✅ Eroarea PDO acum se afișează utilizatorului
 
 ### 2. Script de Diagnosticare
 
-**Fișier nou: `admin/servicios/test-insert.php`**
+**Fișier nou: `admin/services/test-insert.php`**
 
 Am creat un script de testare care verifică:
 - ✅ Conexiunea la baza de date
@@ -31,7 +31,7 @@ Am creat un script de testare care verifică:
 
 ### Pasul 1: Rulează Scriptul de Test
 
-1. Accesează în browser: `http://your-domain/admin/servicios/test-insert.php`
+1. Accesează în browser: `http://your-domain/admin/services/test-insert.php`
 2. Verifică rezultatele testelor
 3. Scriptul va identifica exact ce nu funcționează
 

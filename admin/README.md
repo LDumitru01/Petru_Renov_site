@@ -19,17 +19,17 @@ Panel de administración completo para el sitio web de Petru Renov, desarrollado
 
 1. **Dashboard**
    - Estadísticas en tiempo real
-   - Resumen de servicios activos
-   - Mensajes no leídos
+   - Resumen de services activos
+   - messages no leídos
    - Testimoniales publicados
    - Acceso rápido a funciones principales
 
-2. **Gestión de Servicios**
+2. **Gestión de services**
    - CRUD completo (Crear, Leer, Actualizar, Eliminar)
    - Carga de imágenes
    - Iconos SVG personalizados
    - Colores de gradiente
-   - Servicios principales (destacados en home)
+   - services principales (destacados en home)
    - Orden de visualización
    - Estado activo/inactivo
 
@@ -39,12 +39,12 @@ Panel de administración completo para el sitio web de Petru Renov, desarrollado
    - Orden de visualización
    - Estado activo/inactivo
 
-4. **Mensajes de contact**
-   - Visualización de mensajes recibidos
+4. **messages de contact**
+   - Visualización de messages recibidos
    - Estado leído/no leído
    - Vista detallada de cada mensaje
    - Enlaces directos para responder (email/teléfono)
-   - Eliminación de mensajes
+   - Eliminación de messages
 
 5. **Configuración del Sitio**
    - Información de contact
@@ -159,10 +159,10 @@ http://localhost/admin/login.php
 
 ## 📱 Funcionalidades por Módulo
 
-### Servicios
+### services
 
 #### Agregar Nuevo Servicio
-1. Ve a `Servicios` → `Nuevo Servicio`
+1. Ve a `services` → `Nuevo Servicio`
 2. Completa los campos:
    - **Título (ES)**: Nombre del servicio en Franceza
    - **Slug**: URL amigable (se genera automáticamente)
@@ -176,13 +176,13 @@ http://localhost/admin/login.php
    - **Activo**: Visible en el sitio
 
 #### Editar Servicio
-1. Ve a `Servicios` → `Lista`
+1. Ve a `services` → `Lista`
 2. Click en el icono de editar (lápiz)
 3. Modifica los campos necesarios
 4. Guarda los cambios
 
 #### Eliminar Servicio
-1. Ve a `Servicios` → `Lista`
+1. Ve a `services` → `Lista`
 2. Click en el icono de eliminar (papelera)
 3. Confirma la eliminación
 
@@ -197,9 +197,9 @@ http://localhost/admin/login.php
    - **Orden**: Posición de visualización
    - **Activo**: Visible en el sitio
 
-### Mensajes
+### messages
 
-#### Gestionar Mensajes
+#### Gestionar messages
 - **Ver**: Click en el ícono del ojo para ver detalles
 - **Marcar leído/no leído**: Click en el ícono correspondiente
 - **Eliminar**: Click en papelera
@@ -302,8 +302,8 @@ Edita [`admin/includes/sidebar.php`](includes/sidebar.php:1) para agregar/quitar
 │   ├── sidebar.php              # Navegación lateral
 │   └── footer.php               # Footer con scripts
 │
-├── /servicios                   # Módulo de servicios
-│   ├── lista.php                # Lista de servicios
+├── /services                   # Módulo de services
+│   ├── lista.php                # Lista de services
 │   ├── adauga.php               # Agregar servicio
 │   └── editeaza.php             # Editar servicio
 │
@@ -312,8 +312,8 @@ Edita [`admin/includes/sidebar.php`](includes/sidebar.php:1) para agregar/quitar
 │   ├── adauga.php               # Agregar testimonial
 │   └── editeaza.php             # Editar testimonial
 │
-├── /mensajes                    # Módulo de mensajes
-│   ├── lista.php                # Lista de mensajes
+├── /messages                    # Módulo de messages
+│   ├── lista.php                # Lista de messages
 │   └── view.php                 # Ver mensaje detallado
 │
 ├── /setari                      # Módulo de configuración
@@ -385,15 +385,15 @@ Para problemas técnicos:
 
 ### Base de Datos
 - El archivo [`database.sql`](../database.sql:1) contiene la estructura completa
-- Incluye datos de ejemplo (3 servicios, 3 testimoniales)
+- Incluye datos de ejemplo (3 services, 3 testimoniales)
 - Usuario admin preconfigurado
 
 ### Características Actuales ✅
 
 - [✅] Sistema de autenticación seguro
-- [✅] Gestión de Servicios (CRUD completo)
+- [✅] Gestión de services (CRUD completo)
 - [✅] Gestión de Testimoniales
-- [✅] Gestión de Mensajes de contact
+- [✅] Gestión de messages de contact
 - [✅] Sistema de Blog multiidioma (RO/ES)
 - [✅] Gestión de Categorías y Tags
 - [✅] Biblioteca Multimedia avanzada

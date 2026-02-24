@@ -65,7 +65,8 @@ $translations = [
 
 $t = $translations[$lang];
 
-// Include database functions
+// Include path and database functions
+require_once __DIR__ . '/config/paths.php';
 require_once 'includes/db-functions.php';
 
 // Pagination settings
@@ -141,7 +142,7 @@ include 'includes/header.php';
                         </span>
                         <span class="font-semibold text-[#8B6A45] ml-2"><?php echo htmlspecialchars($filterName); ?></span>
                     </div>
-                    <a href="/blog.php?lang=<?php echo $lang; ?>" class="text-sm text-[#8B6A45] hover:underline">
+                    <a href="<?php echo base_url('blog.php'); ?>?lang=<?php echo $lang; ?>" class="text-sm text-[#8B6A45] hover:underline">
                         <?php echo $t['all_posts']; ?>
                     </a>
                 </div>
@@ -170,7 +171,7 @@ include 'includes/header.php';
                         ?>
                         <article class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-xl transition-all duration-300 group">
                             <!-- Featured Image -->
-                            <a href="/post.php?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" class="block relative overflow-hidden h-48">
+                            <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" class="block relative overflow-hidden h-48">
                                 <?php if ($post['featured_image']): ?>
                                     <img src="<?php echo htmlspecialchars($post['featured_image']); ?>" 
                                          alt="<?php echo htmlspecialchars($post['title']); ?>"
@@ -195,7 +196,7 @@ include 'includes/header.php';
                             <!-- Content -->
                             <div class="p-5">
                                 <h2 class="text-xl font-bold font-serif mb-2 line-clamp-2">
-                                    <a href="/post.php?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
+                                    <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
                                        class="text-[#111111] hover:text-[#8B6A45] transition-colors">
                                         <?php echo htmlspecialchars($post['title']); ?>
                                     </a>
@@ -213,7 +214,7 @@ include 'includes/header.php';
                                 </p>
                                 <?php endif; ?>
                                 
-                                <a href="/post.php?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
+                                <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($post['slug']); ?>&lang=<?php echo $lang; ?>" 
                                    class="inline-flex items-center text-[#8B6A45] hover:text-[#111111] font-semibold transition-colors">
                                     <?php echo $t['read_more']; ?>
                                     <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -266,7 +267,7 @@ include 'includes/header.php';
                     <ul class="space-y-2">
                         <?php foreach ($categories as $category): ?>
                         <li>
-                            <a href="/blog.php?category=<?php echo urlencode($category['slug']); ?>&lang=<?php echo $lang; ?>" 
+                            <a href="<?php echo base_url('blog.php'); ?>?category=<?php echo urlencode($category['slug']); ?>&lang=<?php echo $lang; ?>" 
                                class="flex items-center justify-between text-gray-700 hover:text-[#8B6A45] transition-colors group">
                                 <span class="group-hover:translate-x-1 transition-transform">
                                     <?php echo htmlspecialchars($category['name']); ?>
@@ -291,7 +292,7 @@ include 'includes/header.php';
                         ?>
                         <article class="flex gap-3 group">
                             <?php if ($recentPost['featured_image']): ?>
-                            <a href="/post.php?slug=<?php echo urlencode($recentPost['slug']); ?>&lang=<?php echo $lang; ?>" class="flex-shrink-0">
+                            <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($recentPost['slug']); ?>&lang=<?php echo $lang; ?>" class="flex-shrink-0">
                                 <img src="<?php echo htmlspecialchars($recentPost['featured_image']); ?>" 
                                      alt="<?php echo htmlspecialchars($recentPost['title']); ?>"
                                      class="w-20 h-20 object-cover rounded">
@@ -299,7 +300,7 @@ include 'includes/header.php';
                             <?php endif; ?>
                             <div class="flex-1 min-w-0">
                                 <h4 class="text-sm font-semibold line-clamp-2 mb-1">
-                                    <a href="/post.php?slug=<?php echo urlencode($recentPost['slug']); ?>&lang=<?php echo $lang; ?>" 
+                                    <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($recentPost['slug']); ?>&lang=<?php echo $lang; ?>" 
                                        class="text-[#111111] hover:text-[#8B6A45] transition-colors">
                                         <?php echo htmlspecialchars($recentPost['title']); ?>
                                     </a>
@@ -318,7 +319,7 @@ include 'includes/header.php';
                     <h3 class="text-xl font-bold font-serif mb-4 text-[#111111]"><?php echo $t['popular_tags']; ?></h3>
                     <div class="flex flex-wrap gap-2">
                         <?php foreach ($tags as $tag): ?>
-                        <a href="/blog.php?tag=<?php echo urlencode($tag['slug']); ?>&lang=<?php echo $lang; ?>" 
+                        <a href="<?php echo base_url('blog.php'); ?>?tag=<?php echo urlencode($tag['slug']); ?>&lang=<?php echo $lang; ?>" 
                            class="inline-block bg-white px-3 py-1 rounded-full text-sm text-gray-700 hover:bg-[#8B6A45] hover:text-white transition-colors">
                             <?php echo htmlspecialchars($tag['name']); ?>
                             <span class="text-xs opacity-75">(<?php echo $tag['post_count']; ?>)</span>

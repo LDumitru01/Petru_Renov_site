@@ -147,12 +147,12 @@ include __DIR__ . '/../includes/header.php';
 <!-- Blog Postări List -->
 <div class="space-y-6">
     <!-- Page Header -->
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <h2 class="text-2xl font-bold text-gray-800">Postări Blog</h2>
-            <p class="text-gray-600 mt-1">Gestiona los artículos del blog</p>
+            <p class="text-gray-600 mt-1">Gestionează articolele din blog</p>
         </div>
-        <div class="flex space-x-3">
+        <div class="flex flex-wrap gap-2 sm:space-x-3">
             <a href="categorii.php" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition-colors inline-flex items-center">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
@@ -165,7 +165,7 @@ include __DIR__ . '/../includes/header.php';
                 </svg>
                 Tag-uri
             </a>
-            <a href="adauga.php" class="bg-accent text-white px-6 py-2 rounded-lg hover:bg-opacity-90 transition-colors inline-flex items-center">
+            <a href="adauga.php" class="bg-accent text-white px-6 py-2 rounded-lg hover:bg-opacity-90 transition-colors inline-flex items-center min-h-[44px] touch-manipulation">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
                 </svg>
@@ -246,21 +246,22 @@ include __DIR__ . '/../includes/header.php';
             </a>
         </div>
         <?php else: ?>
-        <table class="min-w-full divide-y divide-gray-200">
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+        <table class="min-w-full divide-y divide-gray-200" style="min-width: 720px;">
             <thead class="bg-gray-50">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titlu</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categorie</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vistas</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dată</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acțiuni</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titlu</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categorie</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vizualizări</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dată</th>
+                    <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Acțiuni</th>
                 </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200">
                 <?php foreach ($posts as $post): ?>
                 <tr class="hover:bg-gray-50" title="<?php echo htmlspecialchars($post['excerpt_es'] ?? ''); ?>">
-                    <td class="px-6 py-4">
+                    <td class="px-4 sm:px-6 py-4">
                         <div class="flex items-center">
                             <?php if ($post['featured_image']): ?>
                             <div class="flex-shrink-0 h-10 w-10">
@@ -274,10 +275,10 @@ include __DIR__ . '/../includes/header.php';
                             </div>
                         </div>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <?php echo htmlspecialchars($post['category_name']); ?>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                         <?php if ($post['status'] === 'published'): ?>
                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
                                 Publicat
@@ -288,10 +289,10 @@ include __DIR__ . '/../includes/header.php';
                             </span>
                         <?php endif; ?>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <?php echo number_format($post['views']); ?>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         <?php 
                         $date = $post['status'] === 'published' && $post['published_at'] 
                             ? date('d/m/Y', strtotime($post['published_at']))
@@ -299,51 +300,54 @@ include __DIR__ . '/../includes/header.php';
                         echo $date;
                         ?>
                     </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                    <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <div class="flex items-center gap-1 flex-wrap">
                         <a href="preview.php?id=<?php echo $post['id']; ?>" 
-                           class="text-purple-600 hover:text-purple-900" 
-                           title="Vista Previa"
+                           class="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-purple-600 hover:text-purple-900 rounded touch-manipulation" 
+                           title="Vizualizare"
                            target="_blank">
-                            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                             </svg>
                         </a>
                         <a href="editeaza.php?id=<?php echo $post['id']; ?>" 
-                           class="text-blue-600 hover:text-blue-900" 
+                           class="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-blue-600 hover:text-blue-900 rounded touch-manipulation" 
                            title="Editează">
-                            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                             </svg>
                         </a>
                         <a href="?toggle=<?php echo $post['id']; ?>&<?php echo http_build_query(['status' => $filter_status, 'category' => $filter_category, 'search' => $search, 'page' => $page]); ?>" 
-                           class="text-yellow-600 hover:text-yellow-900" 
-                           title="<?php echo $post['status'] === 'published' ? 'Pasar a Draft' : 'Publicar'; ?>">
-                            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           class="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-yellow-600 hover:text-yellow-900 rounded touch-manipulation" 
+                           title="<?php echo $post['status'] === 'published' ? 'Marchează Draft' : 'Publică'; ?>">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
                             </svg>
                         </a>
                         <a href="?delete=<?php echo $post['id']; ?>&<?php echo http_build_query(['status' => $filter_status, 'category' => $filter_category, 'search' => $search, 'page' => $page]); ?>" 
-                           class="text-red-600 hover:text-red-900" 
+                           class="p-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-red-600 hover:text-red-900 rounded touch-manipulation" 
                            title="Șterge"
-                           onclick="return confirmDelete('¿Estás seguro de eliminar este post?');">
-                            <svg class="w-5 h-5 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                           onclick="return confirmDelete('Sigur ștergi acest post?');">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                             </svg>
                         </a>
+                        </div>
                     </td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
         
+        </div>
         <!-- Pagination -->
         <?php if ($total_pages > 1): ?>
-        <div class="bg-gray-50 px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+        <div class="bg-gray-50 px-4 sm:px-6 py-4 border-t border-gray-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div class="text-sm text-gray-700">
-                Mostrando <?php echo $offset + 1; ?> a <?php echo min($offset + $per_page, $total_posts); ?> de <?php echo $total_posts; ?> posts
+                Afișare <?php echo $offset + 1; ?>–<?php echo min($offset + $per_page, $total_posts); ?> din <?php echo $total_posts; ?> postări
             </div>
-            <div class="flex space-x-2">
+            <div class="flex flex-wrap gap-2">
                 <?php if ($page > 1): ?>
                 <a href="?page=<?php echo $page - 1; ?>&<?php echo http_build_query(['status' => $filter_status, 'category' => $filter_category, 'search' => $search]); ?>" 
                    class="px-3 py-1 border border-gray-300 rounded text-gray-700 hover:bg-gray-50">
@@ -360,8 +364,8 @@ include __DIR__ . '/../includes/header.php';
                 
                 <?php if ($page < $total_pages): ?>
                 <a href="?page=<?php echo $page + 1; ?>&<?php echo http_build_query(['status' => $filter_status, 'category' => $filter_category, 'search' => $search]); ?>" 
-                   class="px-3 py-1 border border-gray-300 rounded text-gray-700 hover:bg-gray-50">
-                    Siguiente
+                   class="px-3 py-2 min-h-[44px] border border-gray-300 rounded text-gray-700 hover:bg-gray-50 touch-manipulation inline-flex items-center">
+                    Următorul
                 </a>
                 <?php endif; ?>
             </div>

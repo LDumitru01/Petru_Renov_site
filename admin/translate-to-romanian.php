@@ -9,8 +9,8 @@ $directories = [
     __DIR__ . '/blog',
     __DIR__ . '/includes',
     __DIR__ . '/media',
-    __DIR__ . '/mensajes',
-    __DIR__ . '/servicios',
+    __DIR__ . '/messages',
+    __DIR__ . '/services',
     __DIR__ . '/setari',
     __DIR__ . '/testimoniales',
     __DIR__ . '/tests',
@@ -84,8 +84,8 @@ $translations = [
     'Publicado' => 'Publicat',
     'Borrador' => 'Draft',
     
-    // Servicios
-    'Servicios' => 'Servicii',
+    // services
+    'services' => 'Servicii',
     'Servicio' => 'Serviciu',
     'Nuevo Servicio' => 'Serviciu Nou',
     
@@ -96,8 +96,8 @@ $translations = [
     'Posts' => 'Postări',
     'Categorías' => 'Categorii',
     
-    // Mensajes
-    'Mensajes' => 'Mesaje',
+    // messages
+    'messages' => 'Mesaje',
     'Mensaje' => 'Mesaj',
     'Leído' => 'Citit',
     'No leído' => 'Necitit',

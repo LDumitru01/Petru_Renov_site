@@ -4,6 +4,9 @@
  * Petru Renov Admin Panel
  */
 
+// Include paths configuration
+require_once __DIR__ . '/../../config/paths.php';
+
 // Start session if not already started
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -22,7 +25,7 @@ function isLoggedIn() {
  */
 function requireAuth() {
     if (!isLoggedIn()) {
-        header('Location: /admin/login.php');
+        header('Location: ' . base_url('admin/login.php'));
         exit;
     }
 }
@@ -93,7 +96,7 @@ function checkSessionTimeout() {
     
     if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $timeout)) {
         logoutUser();
-        header('Location: /admin/login.php?timeout=1');
+        header('Location: ' . base_url('admin/login.php?timeout=1'));
         exit;
     }
     

@@ -4,7 +4,8 @@
  * Rulează o singură dată pentru a crea user-ul admin
  */
 
-require_once 'config/database.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/paths.php';
 
 echo "<h2>Creare Utilizator Admin pentru Petru Renov</h2>";
 
@@ -70,7 +71,7 @@ try {
             echo "<p style='margin: 5px 0;'><strong>Email:</strong> admin@petrurenov.be</p>";
             echo "</div>";
             
-            echo "<p>🔗 <a href='/panel/login.php' style='color: #007bff; font-weight: bold;'>Mergi la Login Panel →</a></p>";
+            echo "<p>🔗 <a href='" . htmlspecialchars(base_url('admin/login.php')) . "' style='color: #007bff; font-weight: bold;'>Mergi la Login Panel →</a></p>";
         } else {
             echo "❌ Eroare la crearea user-ului: " . $stmt->error . "<br>";
         }

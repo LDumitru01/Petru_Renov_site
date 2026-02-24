@@ -789,4 +789,59 @@ function getProcesLucru($serviciuId) {
     
     return $proces;
 }
+
+/**
+ * Get site settings from database
+ * @return array Asociative array with settings [key => value]
+ */
+function get_setari_site() {
+    static $settings = null;
+    
+    // Return cached settings if already loaded
+    if ($settings !== null) {
+        return $settings;
+    }
+    
+    $settings = [];
+    $conn = get_db_connection();
+    
+    if ($conn) {
+        $result = $conn->query("SELECT cheie, valoare FROM setari_site");
+        if ($result) {
+            while ($row = $result->fetch_assoc()) {
+                $settings[$row['cheie']] = $row['valoare'];
+            }
+        }
+        $conn->close();
+    }
+    
+    // Default values if not in database
+    $defaults = [
+        'telefon' => '+32 123 456 789',
+        'telefon_urgente' => '+32 987 654 321',
+        'email' => 'info@petrurenov.be',
+        'adresa' => 'Bruxelles, Belgique',
+        'program_luni_vineri' => '8:00 - 18:00',
+        'program_sambata' => '9:00 - 14:00',
+        'program_duminica' => 'Fermé',
+        'meta_title' => 'Petru Renov - Rénovation Professionnelle',
+        'meta_description' => 'Services de rénovation professionnelle en Belgique'
+    ];
+    
+    // Merge with defaults (database values take priority)
+    $settings = array_merge($defaults, $settings);
+    
+    return $settings;
+}
+
+/**
+ * Get specific setting by key
+ * @param string $key Setting key
+ * @param mixed $default Default value if setting not found
+ * @return mixed Setting value or default
+ */
+function get_setare($key, $default = '') {
+    $settings = get_setari_site();
+    return $settings[$key] ?? $default;
+}
 ?>

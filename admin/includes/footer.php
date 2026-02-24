@@ -2,7 +2,36 @@
         </div>
     </div>
     
+    <style>
+        @media (max-width: 767px) {
+            #userMenuDropdown.mobile-dropdown-open {
+                display: block !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+        }
+    </style>
     <script>
+        // Meniu utilizator: click pe mobil
+        document.addEventListener('DOMContentLoaded', function() {
+            var btn = document.getElementById('userMenuBtn');
+            var dropdown = document.getElementById('userMenuDropdown');
+            if (btn && dropdown) {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (window.innerWidth < 768) {
+                        dropdown.classList.toggle('mobile-dropdown-open');
+                        btn.setAttribute('aria-expanded', dropdown.classList.contains('mobile-dropdown-open'));
+                    }
+                });
+                document.addEventListener('click', function() {
+                    if (window.innerWidth < 768) {
+                        dropdown.classList.remove('mobile-dropdown-open');
+                        btn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
         // Alert auto-hide
         document.addEventListener('DOMContentLoaded', function() {
             const alerts = document.querySelectorAll('.alert-auto-hide');

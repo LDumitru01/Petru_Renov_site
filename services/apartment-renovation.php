@@ -30,18 +30,26 @@ include '../includes/header.php';
             <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
 
 
-                <!-- IMAGE -->
+                <!-- Before / After images -->
                 <div class="relative">
 
                     <div class="absolute -top-6 -left-6 w-full h-full border border-[#8B6A45]"></div>
 
-                    <div class="relative overflow-hidden shadow-xl">
-
-                        <img src="<?php echo asset_url('images/appartement-renovation.jpg'); ?>"
-                             class="w-full h-[350px] md:h-[450px] object-cover">
-
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-
+                    <div class="relative grid grid-cols-2 gap-0 overflow-hidden shadow-xl">
+                        <div class="relative overflow-hidden">
+                            <span class="absolute top-4 left-4 z-10 uppercase tracking-[0.2em] text-xs font-semibold text-white bg-[#1F1F1F]/80 backdrop-blur-sm px-3 py-1.5 border border-[#8B6A45]">Avant</span>
+                            <img src="<?php echo asset_url('images/appartement-before.jpg'); ?>"
+                                 alt="Appartement avant rénovation"
+                                 class="w-full h-[280px] md:h-[380px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/50 to-transparent"></div>
+                        </div>
+                        <div class="relative overflow-hidden">
+                            <span class="absolute top-4 left-4 z-10 uppercase tracking-[0.2em] text-xs font-semibold text-white bg-[#1F1F1F]/80 backdrop-blur-sm px-3 py-1.5 border border-[#8B6A45]">Après</span>
+                            <img src="<?php echo asset_url('images/appartement-renovation.jpg'); ?>"
+                                 alt="Appartement après rénovation"
+                                 class="w-full h-[280px] md:h-[380px] object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#1F1F1F]/50 to-transparent"></div>
+                        </div>
                     </div>
 
                 </div>

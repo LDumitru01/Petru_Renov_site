@@ -87,7 +87,7 @@ include __DIR__ . '/includes/header.php';
                 <span class="text-3xl font-bold text-gray-800"><?php echo $stats['servicii']; ?></span>
             </div>
             <h3 class="text-sm font-medium text-gray-600 mb-1">Servicii Active</h3>
-            <a href="/admin/servicios/lista.php" class="text-sm text-blue-600 hover:text-blue-700 font-medium">
+            <a href="<?php echo base_url('admin/services/lista.php'); ?>" class="text-sm text-blue-600 hover:text-blue-700 font-medium inline-block py-2 min-h-[44px] touch-manipulation">
                 Vezi toate →
             </a>
         </div>
@@ -104,7 +104,7 @@ include __DIR__ . '/includes/header.php';
                 <span class="text-3xl font-bold text-gray-800"><?php echo $stats['mesaje_necitite']; ?></span>
             </div>
             <h3 class="text-sm font-medium text-gray-600 mb-1">Mesaje Noi</h3>
-            <a href="/admin/mensajes/lista.php" class="text-sm text-red-600 hover:text-red-700 font-medium">
+            <a href="<?php echo base_url('admin/messages/lista.php'); ?>" class="text-sm text-red-600 hover:text-red-700 font-medium inline-block py-2 min-h-[44px] touch-manipulation">
                 Vezi toate →
             </a>
         </div>
@@ -120,7 +120,7 @@ include __DIR__ . '/includes/header.php';
                 <span class="text-3xl font-bold text-gray-800"><?php echo $stats['total_mesaje']; ?></span>
             </div>
             <h3 class="text-sm font-medium text-gray-600 mb-1">Total Mesaje</h3>
-            <a href="/admin/mensajes/lista.php" class="text-sm text-purple-600 hover:text-purple-700 font-medium">
+            <a href="<?php echo base_url('admin/messages/lista.php'); ?>" class="text-sm text-purple-600 hover:text-purple-700 font-medium inline-block py-2 min-h-[44px] touch-manipulation">
                 Vezi toate →
             </a>
         </div>
@@ -130,7 +130,7 @@ include __DIR__ . '/includes/header.php';
     <div class="bg-white rounded-lg shadow-sm p-6">
         <h3 class="text-lg font-semibold text-gray-800 mb-4">Acțiuni Rápidas</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <a href="/admin/servicios/adauga.php" class="flex items-center p-4 border-2 border-gray-200 rounded-lg hover:border-accent transition-colors group">
+            <a href="<?php echo base_url('admin/services/adauga.php'); ?>" class="flex items-center p-4 min-h-[44px] border-2 border-gray-200 rounded-lg hover:border-accent transition-colors group touch-manipulation">
                 <div class="w-10 h-10 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-opacity-20">
                     <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
@@ -154,7 +154,7 @@ include __DIR__ . '/includes/header.php';
                 </div>
             </a> -->
             
-            <a href="/admin/setari/general.php" class="flex items-center p-4 border-2 border-gray-200 rounded-lg hover:border-accent transition-colors group">
+            <a href="<?php echo base_url('admin/setari/general.php'); ?>" class="flex items-center p-4 min-h-[44px] border-2 border-gray-200 rounded-lg hover:border-accent transition-colors group touch-manipulation">
                 <div class="w-10 h-10 bg-accent bg-opacity-10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-opacity-20">
                     <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
@@ -173,33 +173,33 @@ include __DIR__ . '/includes/header.php';
     <?php if (!empty($recent_messages)): ?>
     <div class="bg-white rounded-lg shadow-sm p-6">
         <h3 class="text-lg font-semibold text-gray-800 mb-4">Mesaje Recientes</h3>
-        <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
+        <div class="overflow-x-auto -mx-4 sm:mx-0">
+            <table class="min-w-full divide-y divide-gray-200" style="min-width: 520px;">
                 <thead class="bg-gray-50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nume</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Serviciu</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dată</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                        <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nume</th>
+                        <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                        <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Serviciu</th>
+                        <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Dată</th>
+                        <th class="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                     </tr>
                 </thead>
                 <tbody class="bg-white divide-y divide-gray-200">
                     <?php foreach ($recent_messages as $msg): ?>
                     <tr class="hover:bg-gray-50">
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                             <?php echo htmlspecialchars($msg['nume']); ?>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                             <?php echo htmlspecialchars($msg['email']); ?>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                             <?php echo htmlspecialchars($msg['serviciu'] ?? '-'); ?>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td class="px-4 sm:px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                             <?php echo date('d/m/Y H:i', strtotime($msg['created_at'])); ?>
                         </td>
-                        <td class="px-6 py-4 whitespace-nowrap">
+                        <td class="px-4 sm:px-6 py-4 whitespace-nowrap">
                             <?php if ($msg['citit']): ?>
                                 <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
                                     Citit
@@ -216,7 +216,7 @@ include __DIR__ . '/includes/header.php';
             </table>
         </div>
         <div class="mt-4 text-center">
-            <a href="/admin/mensajes/lista.php" class="text-accent hover:text-opacity-80 font-medium">
+            <a href="<?php echo base_url('admin/messages/lista.php'); ?>" class="text-accent hover:text-opacity-80 font-medium inline-block py-2 min-h-[44px] touch-manipulation">
                 Vezi toate mesajele →
             </a>
         </div>

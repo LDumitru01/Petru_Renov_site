@@ -45,14 +45,15 @@ $translations = [
 
 $t = $translations[$lang];
 
-// Include database functions
+// Include path and database functions
+require_once __DIR__ . '/config/paths.php';
 require_once 'includes/db-functions.php';
 
 // Get post slug from URL
 $slug = isset($_GET['slug']) ? trim($_GET['slug']) : '';
 
 if (empty($slug)) {
-    header('Location: /blog.php?lang=' . $lang);
+    header('Location: ' . base_url('blog.php?lang=' . $lang));
     exit;
 }
 
@@ -71,7 +72,7 @@ if (!$post) {
             </svg>
             <h1 class="text-4xl font-bold font-serif mb-4 text-[#111111]"><?php echo $t['not_found_title']; ?></h1>
             <p class="text-gray-600 mb-8 text-lg"><?php echo $t['not_found_message']; ?></p>
-            <a href="/blog.php?lang=<?php echo $lang; ?>" 
+            <a href="<?php echo base_url('blog.php'); ?>?lang=<?php echo $lang; ?>" 
                class="inline-block bg-[#8B6A45] text-white px-8 py-3 hover:bg-[#111111] transition-colors font-semibold">
                 <?php echo $t['back_to_blog']; ?>
             </a>
@@ -137,7 +138,7 @@ include 'includes/header.php';
             
             <!-- Category Badge -->
             <div class="mb-4">
-                <a href="/blog.php?category=<?php echo urlencode($post['category_slug']); ?>&lang=<?php echo $lang; ?>" 
+                <a href="<?php echo base_url('blog.php'); ?>?category=<?php echo urlencode($post['category_slug']); ?>&lang=<?php echo $lang; ?>" 
                    class="inline-block bg-[#8B6A45] text-white text-sm font-semibold px-4 py-1 rounded-full hover:bg-[#111111] transition-colors">
                     <?php echo htmlspecialchars($post['category_name']); ?>
                 </a>
@@ -186,7 +187,7 @@ include 'includes/header.php';
                 <h3 class="text-sm font-semibold text-gray-600 mb-3"><?php echo $t['tags']; ?>:</h3>
                 <div class="flex flex-wrap gap-2">
                     <?php foreach ($postTags as $tag): ?>
-                    <a href="/blog.php?tag=<?php echo urlencode($tag['slug']); ?>&lang=<?php echo $lang; ?>" 
+                    <a href="<?php echo base_url('blog.php'); ?>?tag=<?php echo urlencode($tag['slug']); ?>&lang=<?php echo $lang; ?>" 
                        class="inline-block bg-[#F5F5F5] px-4 py-2 rounded-full text-sm text-gray-700 hover:bg-[#8B6A45] hover:text-white transition-colors">
                         #<?php echo htmlspecialchars($tag['name']); ?>
                     </a>
@@ -283,7 +284,7 @@ include 'includes/header.php';
                 $relatedDate = date('d M Y', strtotime($relatedPost['published_at']));
             ?>
             <article class="bg-white rounded-lg overflow-hidden hover:shadow-xl transition-shadow">
-                <a href="/post.php?slug=<?php echo urlencode($relatedPost['slug']); ?>&lang=<?php echo $lang; ?>" class="block">
+                <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($relatedPost['slug']); ?>&lang=<?php echo $lang; ?>" class="block">
                     <?php if ($relatedPost['featured_image']): ?>
                         <img src="<?php echo htmlspecialchars($relatedPost['featured_image']); ?>" 
                              alt="<?php echo htmlspecialchars($relatedPost['title']); ?>"
@@ -300,7 +301,7 @@ include 'includes/header.php';
                 <div class="p-5">
                     <p class="text-xs text-gray-500 mb-2"><?php echo $relatedDate; ?></p>
                     <h3 class="text-lg font-bold font-serif mb-2 line-clamp-2">
-                        <a href="/post.php?slug=<?php echo urlencode($relatedPost['slug']); ?>&lang=<?php echo $lang; ?>" 
+                        <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($relatedPost['slug']); ?>&lang=<?php echo $lang; ?>" 
                            class="text-[#111111] hover:text-[#8B6A45] transition-colors">
                             <?php echo htmlspecialchars($relatedPost['title']); ?>
                         </a>
@@ -310,7 +311,7 @@ include 'includes/header.php';
                         <?php echo htmlspecialchars($relatedExcerpt); ?>
                     </p>
                     <?php endif; ?>
-                    <a href="/post.php?slug=<?php echo urlencode($relatedPost['slug']); ?>&lang=<?php echo $lang; ?>" 
+                    <a href="<?php echo base_url('post.php'); ?>?slug=<?php echo urlencode($relatedPost['slug']); ?>&lang=<?php echo $lang; ?>" 
                        class="text-[#8B6A45] hover:text-[#111111] font-semibold text-sm transition-colors">
                         <?php echo $t['read_more']; ?> →
                     </a>

@@ -81,7 +81,7 @@ include __DIR__ . '/../includes/header.php';
     <form method="POST" class="space-y-6">
         <?php foreach ($setari as $categoria => $items): ?>
         <div class="bg-white rounded-lg shadow-sm">
-            <div class="px-6 py-4 border-b border-gray-200">
+            <div class="px-4 sm:px-6 py-4 border-b border-gray-200">
                 <h3 class="text-lg font-semibold text-gray-800 capitalize">
                     <?php
                     $categories = [
@@ -94,7 +94,7 @@ include __DIR__ . '/../includes/header.php';
                 </h3>
             </div>
             
-            <div class="p-6 space-y-4">
+            <div class="p-4 sm:p-6 space-y-4">
                 <?php foreach ($items as $setting): ?>
                 <div>
                     <label for="<?php echo htmlspecialchars($setting['cheie']); ?>" class="block text-sm font-medium text-gray-700 mb-2">
@@ -135,8 +135,8 @@ include __DIR__ . '/../includes/header.php';
         
         <!-- Submit Button -->
         <div class="flex justify-end">
-            <button type="submit" class="bg-accent text-white px-8 py-3 rounded-lg hover:bg-opacity-90 transition-colors font-medium">
-                Salvează Cambios
+            <button type="submit" class="bg-accent text-white px-8 py-3 min-h-[44px] rounded-lg hover:bg-opacity-90 transition-colors font-medium touch-manipulation">
+                Salvează
             </button>
         </div>
     </form>
@@ -149,7 +149,7 @@ include __DIR__ . '/../includes/header.php';
             </svg>
             <div class="text-sm text-blue-700">
                 <p><strong>Nota:</strong> Estos cambios se aplicarán inmediatamente en el sitio web. 
-                El formulario de contact guardará los mensajes en la sección de "Mesaje".</p>
+                El formulario de contact guardará los messages en la sección de "Mesaje".</p>
             </div>
         </div>
     </div>

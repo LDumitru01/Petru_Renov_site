@@ -49,7 +49,7 @@ $testDataIds = [
             </div>
 
             <?php
-            // ========== TEST 1: SERVICIOS CRUD ==========
+            // ========== TEST 1: services CRUD ==========
             echo '<div class="bg-white rounded-lg shadow-md p-6 mb-4">';
             echo '<h2 class="text-xl font-bold text-gray-800 mb-4">';
             echo '<i class="fas fa-wrench mr-2"></i>1. Test CRUD: Servicii';
